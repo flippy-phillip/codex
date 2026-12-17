@@ -110,7 +110,9 @@ pub(crate) async fn connect_websocket_request(
     connect_timeout: Duration,
     use_loopback_direct: bool,
 ) -> Result<WebSocketConnection, ExecServerError> {
-    let websocket_config = tokio_tungstenite::tungstenite::protocol::WebSocketConfig::default();
+    let websocket_config = tokio_tungstenite::tungstenite::protocol::WebSocketConfig::default()
+        .max_message_size(None)
+        .max_frame_size(None);
     timeout(connect_timeout, async {
         if use_loopback_direct {
             connector
